@@ -1,5 +1,7 @@
 package org.example.entities;
 
+
+
 import java.util.Comparator;
 import java.util.List;
 
@@ -26,7 +28,7 @@ public class Collection {
                 '}';
     }
 
-    //  Aggiunge un gioco solo se non esiste già
+    // Aggiunge un gioco solo se non esiste già
     public void addGame(Games newGame) {
         boolean presente = listaGiochi.stream()
                 .anyMatch(g -> g.getId().equals(newGame.getId()));
@@ -50,15 +52,15 @@ public class Collection {
                 );
     }
 
-    //  Giochi con prezzo inferiore
+    // Giochi con prezzo inferiore
     public List<Games> lowPrice(double price) {
         return listaGiochi.stream()
                 .filter(g -> g.getPrice() < price)
                 .toList();
     }
 
-    //  BoardGame con numero di giocatori
-    public List<BoardGame> numDiGiocatori (int n) {
+    // BoardGame con numero di giocatori
+    public List<BoardGame> numDiGiocatori(int n) {
         return listaGiochi.stream()
                 .filter(g -> g instanceof BoardGame)
                 .map(g -> (BoardGame) g)
@@ -72,16 +74,16 @@ public class Collection {
     }
 
     // Aggiorna elemento
-    public void aggiorna(long id,String newTitle,double newPrice, int newYear ){
-       Games gameFound=ricercaId(id);
-       if (gameFound== null){
-           throw new Exception("impossibile aggiornare"+ id);
-           gameFound.setTitolo(newTitle);
-           gameFound.setPrice(newPrice);
-           gameFound.setAnnoPubblicazione(newYear);
-           System.out.println("Aggiornamento eseguito");
-       }
+    public void aggiorna(long id, String newTitle, double newPrice, int newYear) {
+        Games gameFound = ricercaId(id);
+
+        gameFound.setTitolo(newTitle);
+        gameFound.setPrice(newPrice);
+        gameFound.setAnnoPubblicazione(newYear);
+
+        System.out.println("Aggiornamento eseguito");
     }
+
     // Statistiche
     public void statistiche() {
 
@@ -106,5 +108,4 @@ public class Collection {
         System.out.println("Giochi da tavolo: " + boardGames);
         System.out.println("Prezzo medio: " + averagePrice);
     }
-
 }
